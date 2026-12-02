@@ -79,7 +79,7 @@ I built a **SOAR-EDR lab** where a Windows endpoint is enrolled into **LimaCharl
 
 ```mermaid
 flowchart TD
-    A[User runs LaZagne.exe] --> B[Windows endpoint infected<br/>target-pc.minchu.local]
+    A[User runs LaZagne.exe] --> B[Windows endpoint infected<br/>Windows lab VM]
     B --> C[LimaCharlie EDR Sensor<br/>NEW_PROCESS event]
     C --> D[LimaCharlie D&R Rule<br/>Prapul - Hack Tool - LaZagne]
     D --> E[Tines SOAR<br/>receives detection alert]
@@ -122,17 +122,17 @@ The workflow image at the top of this README is the cleaned-up version of that d
 
 | Item | Detail |
 |---|---|
-| LimaCharlie Org | `Prapul-SOAREDR` — Data residency: **India (india-1)** |
-| Installation Key | `prapul-soaredr-project` |
-| Target Host | `target-pc.minchu.local` |
-| Sensor ID | `10ee38f9-c9f8-431e-83b3-ac92e64355d7` |
-| Internal IP | `192.168.10.100` |
-| External IP | `182.87.68.184` |
-| LaZagne Path | `C:\Users\target\Downloads\LaZagne.exe` |
-| LaZagne Hash (SHA256) | `dc06d62ee95062e714f2566c95b8edaabfd387023b1bf98a09078b84097d5268` |
+| LimaCharlie Org | `Prapul-SOAREDR` — Data residency: India region |
+| Installation Key | `prapul-soaredr-project` *(actual key redacted — never publish keys)* |
+| Target Host | Windows lab VM *(hostname redacted)* |
+| Sensor ID | *[Redacted — visible only in your LimaCharlie console]* |
+| Network | Isolated lab VM *(private/public IPs redacted)* |
+| LaZagne Path | `C:\Users\<user>\Downloads\LaZagne.exe` |
 | LaZagne Version | 2.4.7 |
+| LaZagne Hash | See `rules/lazagne-detection-rule.yaml` — replace with your own binary's hash via `Get-FileHash` |
 
 > All activity was performed in an isolated lab VM. No real credentials were targeted.
+> **Privacy note:** Sensor IDs, IP addresses, and hostnames from the lab are intentionally redacted in this public repo. The LaZagne SHA256 in the rule file is the hash of the public open-source v2.4.7 binary — it is not a secret.
 
 ---
 
@@ -204,11 +204,11 @@ cd C:\Users\target\Downloads
 
 ### 2.4 Verify Sensor is Online
 
-Back in the LimaCharlie console → **Sensors → Sensors List**. The Windows machine `target-pc.minchu.local` appeared and is **Online** (green tick), with Last Seen timestamp updating live.
+Back in the LimaCharlie console → **Sensors → Sensors List**. The Windows machine `Windows lab VM` appeared and is **Online** (green tick), with Last Seen timestamp updating live.
 
 ![Sensors List](screenshots/04-sensors-list-online.png)
 
-*Screenshot 4: Sensors List — `target-pc.minchu.local` (Windows) is online. The other two entries (`ext-yara`, `demo-data-loader`) are LimaCharlie's built-in demo sensors.*
+*Screenshot 4: Sensors List — `Windows lab VM` (Windows) is online. The other two entries (`ext-yara`, `demo-data-loader`) are LimaCharlie's built-in demo sensors.*
 
 ### 2.5 Explore the Sensor: Network & Live Feed
 
@@ -272,12 +272,12 @@ Clicking the event opened the full JSON detail — everything an analyst needs: 
 
 ![Timeline Event Details](screenshots/11-timeline-event-details.png)
 
-*Screenshot 11: Full event detail for the LaZagne `NEW_PROCESS` — `FILE_PATH`, `HASH`, `COMMAND_LINE: "LaZagne.exe"`, parent `cmd.exe`, hostname `target-pc.minchu.local`.*
+*Screenshot 11: Full event detail for the LaZagne `NEW_PROCESS` — `FILE_PATH`, `HASH`, `COMMAND_LINE: "LaZagne.exe"`, parent `cmd.exe`, hostname `Windows lab VM`.*
 
 **Key fields I extracted for the rule:**
 - `event/FILE_PATH` → `C:\Users\target\Downloads\LaZagne.exe`
 - `event/COMMAND_LINE` → `LaZagne.exe` (and `all` when run as `LaZagne.exe all`)
-- `event/HASH` → `dc06d62ee95062e714f2566c95b8edaabfd387023b1bf98a09078b84097d5268`
+- `event/HASH` → SHA256 of the LaZagne binary (see rule file)
 - Event type → `NEW_PROCESS`
 
 ### 3.4 Build the Detection & Response Rule
@@ -337,7 +337,7 @@ LimaCharlie lets you **test a rule against a real event** before saving. I paste
 
 ![Test Rule - Routing](screenshots/13-test-rule-event-routing.png)
 
-*Screenshot 14: Same test event scrolled — routing block with `event_type: NEW_PROCESS`, hostname, internal IP `192.168.10.100`, external IP `182.87.68.184`.*
+*Screenshot 14: Same test event scrolled — routing block with `event_type: NEW_PROCESS`, hostname, internal IP `[redacted private IP]`, external IP `[redacted public IP]`.*
 
 Then clicked **Test Event**:
 
@@ -379,7 +379,7 @@ In plain English:
 | LimaCharlie org created | ✅ `Prapul-SOAREDR` (India) |
 | Installation key created | ✅ `prapul-soaredr-project` |
 | Agent installed | ✅ `Agent installed successfully!` |
-| Sensor online & streaming | ✅ `target-pc.minchu.local` — Live Feed + Network active |
+| Sensor online & streaming | ✅ `Windows lab VM` — Live Feed + Network active |
 | LaZagne executed | ✅ v2.4.7, `NEW_PROCESS` captured in Timeline |
 | D&R rule tested | ✅ **4/4 operations `true`** |
 | Detection fired live | ✅ Appears in Detections tab with full context |
