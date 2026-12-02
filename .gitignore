@@ -1,0 +1,22 @@
+# Secrets & keys — never commit these
+*.key
+*.pem
+.env
+installation-key.txt
+*installation*key*
+
+# Lab binaries — do not redistribute adversary tools
+*.exe
+LaZagne*
+lcore*
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Python (if you add scripts)
+__pycache__/
+*.pyc
+.venv/

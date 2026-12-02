@@ -1,0 +1,46 @@
+{
+  "_comment": "Sanitized example of the LaZagne NEW_PROCESS event used in LimaCharlie 'Test this rule' (Part 3). Org/sensor IDs redacted. Paste the 'event' + 'routing' object into Test Event to validate the rule.",
+  "event": {
+    "BASE_ADDRESS": 140695758372864,
+    "COMMAND_LINE": "LaZagne.exe",
+    "FILE_IS_SIGNED": 0,
+    "FILE_PATH": "C:\\Users\\target\\Downloads\\LaZagne.exe",
+    "HASH": "dc06d62ee95062e714f2566c95b8edaabfd387023b1bf98a09078b84097d5268",
+    "MEMORY_USAGE": 4907008,
+    "PARENT": {
+      "BASE_ADDRESS": 140695758372864,
+      "COMMAND_LINE": "C:\\Windows\\System32\\cmd.exe",
+      "FILE_IS_SIGNED": 1,
+      "FILE_PATH": "C:\\Windows\\System32\\cmd.exe",
+      "HASH": "265db603c3a79e2947d1cd8f7d74ae6b106316",
+      "MEMORY_USAGE": 4034560,
+      "PARENT_ATOM": "17a8e947e2947d1cd8f7d74ae6b106316",
+      "PARENT_PROCESS_ID": 8948,
+      "PROCESS_ID": 604,
+      "SECURITY_ID": "S-1-5-21-3883438670-4215984135-1625398979-1001",
+      "THIS_ATOM": "4bdfba998eb8a2a444a3711e6b10631d"
+    },
+    "PROCESS_ID": 604,
+    "SECURITY_ID": "S-1-5-21-3883438670-4215984135-1625398979-1001",
+    "THREADS": 4,
+    "USER_NAME": "TARGET-PC\\target"
+  },
+  "routing": {
+    "arch": 2,
+    "event_id": "87b4fe0c-1f30-4f9f-88c8-e2803d698fde",
+    "event_time": 1796236069222,
+    "event_type": "NEW_PROCESS",
+    "ext_ip": "182.87.68.184",
+    "hostname": "target-pc.minchu.local",
+    "int_ip": "192.168.10.100",
+    "latency": 266,
+    "moduleid": 2,
+    "oid": "<REDACTED_ORG_ID>",
+    "parent": "4bdfba998eb8a2a444a3711e6b10631d",
+    "plat": 268435456,
+    "sid": "<REDACTED_SENSOR_ID>",
+    "tags": [],
+    "this": "56f4c8b93f92f497281daa7e6b10631f"
+  },
+  "ts": "2026-12-02 18:27:42"
+}
